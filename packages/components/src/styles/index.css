@@ -56,3 +56,9 @@ a {
     transition-duration: 0ms !important;
   }
 }
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}

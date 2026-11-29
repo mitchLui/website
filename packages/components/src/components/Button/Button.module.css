@@ -3,7 +3,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.6875rem 1.25rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.6875rem 1.375rem;
   border: 0;
   border-radius: var(--radius-full);
   font-size: var(--font-size-body);
@@ -14,13 +16,8 @@
   transition:
     background-color var(--duration-base) var(--ease-standard),
     color var(--duration-base) var(--ease-standard),
+    text-decoration-color var(--duration-base) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
-}
-
-/* Labels are mostly lowercase, so centre icons on the x-height, not the cap height. */
-.button > svg {
-  flex: none;
-  translate: 0 0.075em;
 }
 
 .button:active {
@@ -34,69 +31,131 @@
 }
 
 .primary {
-  color: var(--color-on-brand);
-  background-color: var(--color-brand);
+  color: var(--color-bg);
+  background-color: var(--color-text);
 }
 
 @media (hover: hover) {
   .primary:hover:not(:disabled) {
-    background-color: var(--color-brand-hover);
+    color: var(--color-on-brand);
+    background-color: var(--color-brand);
   }
 }
 
 .primary:active:not(:disabled) {
+  color: var(--color-on-brand);
   background-color: var(--color-brand-pressed);
 }
 
 .secondary {
-  color: var(--color-on-brand-tint);
-  background-color: var(--color-brand-tint);
+  color: var(--color-text);
+  background-color: var(--color-surface-sunken);
 }
 
 @media (hover: hover) {
   .secondary:hover:not(:disabled) {
-    background-color: var(--color-brand-tint-hover);
+    background-color: var(--color-border);
   }
 }
 
-.outline {
-  color: var(--color-text);
-  background-color: transparent;
-  box-shadow: inset 0 0 0 var(--rule-medium) currentColor;
-}
-
-@media (hover: hover) {
-  .outline:hover:not(:disabled) {
-    background-color: var(--color-surface-sunken);
-  }
-}
-
-.outline:active:not(:disabled) {
-  background-color: var(--color-surface-sunken);
+.secondary:active:not(:disabled) {
+  background-color: var(--color-border);
 }
 
 .tertiary {
-  color: var(--color-brand-text);
+  padding-inline: var(--space-2);
+  color: var(--color-text);
   background-color: transparent;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
 }
 
 @media (hover: hover) {
   .tertiary:hover:not(:disabled) {
-    background-color: var(--color-brand-tint);
+    text-decoration-color: currentColor;
   }
 }
 
-.back {
+.route {
+  --line: var(--color-text);
+  --rail-width: 28px;
+  gap: var(--space-3);
+  padding: 0;
+  border-radius: var(--radius-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background-color: transparent;
+}
+
+.route:active {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .route:hover {
+    --rail-width: 44px;
+  }
+}
+
+.wise { --line: var(--color-line-wise); }
+.education { --line: var(--color-line-education); }
+.early { --line: var(--color-line-early); }
+
+.track {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  width: 66px;
+}
+
+.stop {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 3px solid var(--color-station-ring);
+  border-radius: var(--radius-full);
+  background-color: var(--color-station-fill);
+}
+
+.rail {
+  width: var(--rail-width);
+  height: 4px;
+  margin-left: -1px;
+  background-color: var(--line);
+  transition: width var(--duration-slow) var(--ease-enter);
+}
+
+.head {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid var(--line);
+}
+
+.back {
+  --line: var(--color-text-secondary);
+  flex-direction: row-reverse;
   justify-self: start;
   width: fit-content;
-  border-radius: var(--radius-full);
   font-size: var(--font-size-lead);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.back .track {
+  flex-direction: row-reverse;
+}
+
+.back .rail {
+  margin: 0 -1px 0 0;
+}
+
+.back .head {
+  border-left: 0;
+  border-right: 9px solid var(--line);
 }
 
 @media (hover: hover) {

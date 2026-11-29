@@ -84,3 +84,9 @@
 .card .card-link:focus-visible {
   outline: none;
 }
+
+@media (hover: hover) {
+  .card:hover .card-link {
+    --rail-width: 44px;
+  }
+}

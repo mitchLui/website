@@ -1,4 +1,4 @@
-import { Button, ProjectTile, RouteLine, SectionTitle, Station, Stop, Terminus, TextLink, Thumbnail } from '@mitchlui/components';
+import { Button, LineColor, ProjectTile, RouteLine, SectionTitle, Station, Stop, Terminus, TextLink, Thumbnail } from '@mitchlui/components';
 import { Intro } from '../../components/Intro/Intro';
 import { projects } from '../../data/projects';
 import { Role, rolesFor } from '../../data/roles';
@@ -9,6 +9,11 @@ import { projectHref } from '../../data/links';
 import styles from './HomePage.module.css';
 
 const [currentRole, ...earlierRoles] = rolesFor('wise');
+const experienceStops: LineColor[] = [
+  ...rolesFor('wise').map((): LineColor => 'wise'),
+  'education',
+  ...internships.map((): LineColor => 'early')
+];
 const wiseTeam = projects.wise.kind === 'professional' ? projects.wise.team : undefined;
 
 const CurrentRole = ({ role }: { role: Role }) =>
@@ -16,7 +21,7 @@ const CurrentRole = ({ role }: { role: Role }) =>
     <Stop current period={formatPeriod(role.started, role.ended)} title={role.title} className={styles.measure}>
       <p className={styles.team}>Wise · {wiseTeam}</p>
       <p>{role.impact[0]}</p>
-      <Button as="a" variant="outline" arrow to={projectHref('wise')}>Read more</Button>
+      <Button as="a" variant="route" line="wise" to={projectHref('wise')}>Read more</Button>
     </Stop>
     <Thumbnail image={imageFor(projects.wise)}/>
   </div>;
@@ -25,13 +30,13 @@ export const HomePage = () =>
   <div className={styles.page}>
     <Intro/>
     <section aria-labelledby="experience" className={styles.experience}>
-      <SectionTitle id="experience">Experience</SectionTitle>
+      <SectionTitle id="experience" stops={experienceStops} meta={`${experienceStops.length + 1} stops`}>Experience</SectionTitle>
       <RouteLine>
         <Station line="wise" kind="current">
           <CurrentRole role={currentRole}/>
         </Station>
         {earlierRoles.map((role, index) =>
-          <Station key={role.started} line="wise" continuesAs={index === earlierRoles.length - 1 ? 'education' : 'wise'}>
+          <Station key={role.started} line={index === earlierRoles.length - 1 ? 'education' : 'wise'}>
             <Stop period={formatPeriod(role.started, role.ended)} title={role.title} className={styles.measure}><p>{role.impact[0]}</p></Stop>
           </Station>
         )}
@@ -41,8 +46,8 @@ export const HomePage = () =>
             {educationTiles.map(tile => <li key={tile.href + tile.title}><ProjectTile {...tile}/></li>)}
           </ul>
         </Station>
-        {internships.map(([id, project], index) =>
-          <Station key={id} line={index === 0 ? 'education' : 'early'} continuesAs="early">
+        {internships.map(([id, project]) =>
+          <Station key={id} line="early">
             <Stop
               period={formatPeriod(project.started, project.ended)}
               title={<TextLink quiet to={projectHref(id)}>Intern · {project.company}</TextLink>}

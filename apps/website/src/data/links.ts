@@ -5,7 +5,7 @@ import { redirects } from './redirects';
 const links = {
   home: { label: 'Home', href: '/' },
   work: { label: 'Work', href: '/work/' },
-  cv: { label: 'CV', href: '/cv.pdf', external: true, format: 'PDF' },
+  cv: { label: 'CV', href: '/cv/' },
   linkedin: { label: 'LinkedIn', href: redirects['/linkedin'] },
   github: { label: 'GitHub', href: redirects['/github'] },
   linkedinShortcut: { label: 'LinkedIn', href: '/linkedin/' },
@@ -21,4 +21,4 @@ export const footerLinks: NavLink[] = [links.work, links.cv, links.linkedin, lin
 
 export const sitemap = { home: links.home, work: links.work, pages: [links.cv, links.sitemap, links.linkedinShortcut, links.githubShortcut] };
 
-export const indexedPaths = [links.home.href, links.work.href, ...Object.keys(projects).map(projectHref), links.sitemap.href];
+export const indexedPaths = [links.home.href, links.work.href, ...Object.keys(projects).map(projectHref), links.cv.href, links.sitemap.href];

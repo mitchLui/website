@@ -14,6 +14,7 @@
 
   --blue-700: #2B5C8A;
   --orange-700: #9A4A12;
+  --red-tsuen-wan: #ED1D24;
 
   --neutral-0: #FFFFFF;
   --neutral-50: #F7F5EF;
@@ -58,7 +59,7 @@
 
   --color-line-wise: var(--green-500);
   --color-line-education: var(--blue-700);
-  --color-line-early: var(--orange-700);
+  --color-line-early: var(--red-tsuen-wan);
   --color-station-fill: light-dark(var(--neutral-0), var(--neutral-paper));
   --color-station-ring: light-dark(var(--neutral-ink), var(--neutral-750));
   --station-ring: 6px;

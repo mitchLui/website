@@ -9,7 +9,7 @@ export const WorkPage = () =>
       {professionalProjects.map(([id, project], index) => <ProjectCard key={id} {...toProjectCard(id, project)} priority={index === 0}/>)}
     </Grid>
     <section>
-      <ContainerHeader><SectionTitle>Earlier projects</SectionTitle></ContainerHeader>
+      <ContainerHeader><SectionTitle stops={['education']} meta={`${archivedProjects.length} projects`}>Earlier projects</SectionTitle></ContainerHeader>
       <ProjectArchive entries={archivedProjects.map(([id, project]) => toArchiveEntry(id, project))}/>
     </section>
   </>;

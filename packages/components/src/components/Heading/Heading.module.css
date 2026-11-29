@@ -6,12 +6,48 @@
   font-weight: var(--font-weight-bold);
 }
 
+\.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stripe {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.stripe span {
+  flex: 1;
+  background-color: var(--color-text);
+}
+
+.stripe .wise { background-color: var(--color-line-wise); }
+.stripe .education { background-color: var(--color-line-education); }
+.stripe .early { background-color: var(--color-line-early); }
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
 .section-title {
   margin: 0;
-  padding-top: var(--space-4);
-  border-top: var(--rule-heavy) solid var(--color-text);
   font-size: var(--font-size-title-1);
   line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-title);
   font-weight: var(--font-weight-bold);
+}
+
+.meta {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
 }

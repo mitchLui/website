@@ -1,15 +1,8 @@
-import type { LineColor, ProjectTileProps } from '@mitchlui/components';
+import type { ProjectTileProps } from '@mitchlui/components';
 import { ProfessionalProject, Project, archivedProjects, projects } from './projects';
 import { kindTags } from './cards';
 import { formatMonth } from './dates';
 import { projectHref } from './links';
-
-export const lineFor = (id: string, project: Project): LineColor => {
-  if (id === 'wise') {
-    return 'wise';
-  }
-  return project.kind === 'professional' ? 'early' : 'education';
-};
 
 const newestFirst = Object.entries(projects).sort(([, a], [, b]) => b.started.localeCompare(a.started));
 

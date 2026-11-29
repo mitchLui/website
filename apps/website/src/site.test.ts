@@ -5,6 +5,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import axe from 'axe-core';
 import { Browser, BrowserContextOptions, chromium, Page } from 'playwright';
 import { redirects } from './data/redirects';
+import { projects } from './data/projects';
+import { rolesFor } from './data/roles';
+import { formatPeriod } from './data/dates';
 import { siteUrl } from './meta/meta';
 
 const client = path.join(import.meta.dirname, '../build/client');
@@ -139,6 +142,20 @@ describe('crawling the built site', () => {
     expect(await (await fetch(`${origin}/manifest.json`)).json()).toMatchObject({ name: 'Mitch Lui', theme_color: '#F7F5EF' });
   });
 
+  test('prints the CV to a single A4 page that ships with the site', async () => {
+    const pdf = Buffer.from(await (await fetch(`${origin}/cv.pdf`)).arrayBuffer()).toString('latin1');
+    expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1);
+    expect(pdf).toMatch(/\/MediaBox\s*\[\s*0 0 595\.9\d* 842\.8\d*\s*\]/);
+  });
+
+  test('lists every role on the CV with the same title and dates as the rest of the site', () => {
+    const cv = site.get('/cv/')!;
+    Object.keys(projects).flatMap(rolesFor).forEach(role => {
+      const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      expect(cv, `${role.title}, ${formatPeriod(role.started, role.ended)}`).toMatch(new RegExp(`>${escape(role.title)}</span><span[^>]*>${escape(formatPeriod(role.started, role.ended))}`));
+    });
+  });
+
   test('ships server rules that force HTTPS, serve real 404s and cache hashed assets for a year', async () => {
     const rules = await readFile(path.join(client, '.htaccess'), 'utf8');
     expect(rules).toContain('RewriteRule ^(.*)$ "https://%{HTTP_HOST}%{REQUEST_URI}" [R=301,L]');
@@ -167,6 +184,22 @@ describe('visiting the site in a browser', () => {
       }
     }
   }, 180_000);
+
+  test('changes route colours only at stations, on every page with a route', async () => {
+    const routed = htmlPages().filter(([, html]) => html.includes('data-line=')).map(([route]) => route);
+    expect(routed).toEqual(expect.arrayContaining(['/', '/cv/', '/work/wise/']));
+    for (const route of routed) {
+      const page = await openPage(route);
+      const breaks = await page.locator('ol').evaluateAll(routes => routes.flatMap(route => {
+        const stations = [...route.children].filter(station => station.hasAttribute('data-line'));
+        const colour = (station: Element, segment: number) => getComputedStyle(station.querySelectorAll('[aria-hidden] > span')[segment]).backgroundColor;
+        return stations.slice(1).flatMap((station, index) =>
+          colour(station, 0) === colour(stations[index], 1) ? [] : [`${station.textContent!.slice(0, 40)}: ${colour(stations[index], 1)} then ${colour(station, 0)}`]);
+      }));
+      expect(breaks, route).toEqual([]);
+      await page.close();
+    }
+  });
 
   test('marks the current section in the nav', async () => {
     const page = await openPage('/work/hpc/');
@@ -204,13 +237,15 @@ describe('visiting the site in a browser', () => {
   });
 
   test('tells screen readers about every link that opens a new tab', async () => {
-    for (const route of ['/', '/work/', '/work/mask-detector/']) {
+    let checked = 0;
+    for (const route of ['/', '/work/', '/work/mask-detector/', '/cv/']) {
       const page = await openPage(route);
       const names = await page.locator('a[target="_blank"]').evaluateAll(links => links.map(link => link.textContent));
-      expect(names.length, route).toBeGreaterThan(0);
       names.forEach(name => expect(name, route).toMatch(/opens in a new tab\)$/));
+      checked += names.length;
       await page.close();
     }
+    expect(checked).toBeGreaterThan(1);
   });
 
   test('skips to the page content from the first Tab', async () => {

@@ -18,7 +18,7 @@ export const Current: Story = {
     current: true,
     period: 'Jun 2026 – Present',
     title: 'Senior Software Engineer',
-    children: <><p>Led the redesign of the business account permission model.</p><Button as="a" variant="outline" arrow to="/work/wise/">Read more</Button></>
+    children: <><p>Led the redesign of the business account permission model.</p><Button as="a" variant="route" line="wise" to="/work/wise/">Read more</Button></>
   },
   play: async ({ canvas }) => {
     const title = canvas.getByRole('heading', { level: 3 });

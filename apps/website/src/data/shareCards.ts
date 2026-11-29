@@ -1,7 +1,6 @@
-import { projects } from './projects';
+import { lineFor, projects } from './projects';
 import { formatPeriod } from './dates';
 import { kindTags } from './cards';
-import { lineFor } from './line';
 
 export const shareCardPath = (id: string) => `/share/${id}.jpg`;
 

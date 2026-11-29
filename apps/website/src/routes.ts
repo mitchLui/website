@@ -5,6 +5,7 @@ export default [
   index('routes/home.tsx'),
   route('work', 'routes/work.tsx'),
   route('work/:projectId', 'routes/project.tsx'),
+  route('cv', 'routes/cv.tsx'),
   route('sitemap', 'routes/sitemap.tsx'),
   route('sitemap.xml', 'routes/sitemap-xml.ts'),
   route('not-found', 'routes/not-found.tsx', { id: 'not-found' }),
