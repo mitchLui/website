@@ -121,7 +121,7 @@
   }
 
   .cv {
-    gap: 12px;
+    gap: 18px;
     padding-block: 0;
     font-size: 11px;
     line-height: 1.36;
@@ -160,11 +160,11 @@
   }
 
   .section {
-    gap: 8px;
+    gap: 10px;
   }
 
   .board {
-    gap: 5px;
+    gap: 10px;
   }
 
   .board > div:first-child {
