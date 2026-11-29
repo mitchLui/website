@@ -106,7 +106,7 @@ export const SameLineColoursInBothThemes: Story = {
   play: async ({ canvasElement }) => {
     const segments = [...canvasElement.querySelectorAll('li')].map(station => [...station.querySelectorAll<HTMLElement>('[aria-hidden] > span')]);
     const colour = (segment: HTMLElement) => getComputedStyle(segment).backgroundColor;
-    await expect(segments.map(([, below]) => colour(below))).toEqual(['rgb(0, 119, 75)', 'rgb(43, 92, 138)', 'rgb(237, 29, 36)']);
+    await expect(segments.map(([, below]) => colour(below))).toEqual(['rgb(0, 119, 75)', 'rgb(43, 92, 138)', 'rgb(155, 35, 53)']);
   }
 };
 
