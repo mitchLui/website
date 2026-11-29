@@ -108,3 +108,26 @@ export const SameLineColoursInBothThemes: Story = {
     await expect([colour(first[0]), colour(first[1]), colour(second[0])]).toEqual(['rgb(0, 119, 75)', 'rgb(43, 92, 138)', 'rgb(154, 74, 18)']);
   }
 };
+
+export const CurrentStationPulses: Story = {
+  render: () =>
+    <RouteLine>
+      <Station line="wise" kind="current">Now</Station>
+      <Station line="wise">Before</Station>
+    </RouteLine>,
+  play: async ({ canvasElement }) => {
+    const [current, earlier] = [...canvasElement.querySelectorAll('li')].map(station => getComputedStyle(station.querySelector('[aria-hidden] > span:last-child')!, '::after'));
+    await expect(current.animationName).toContain('crossing');
+    await expect(current.borderTopColor).toBe(resolved('color', 'var(--color-line-wise)'));
+    await expect(earlier.content).toBe('none');
+  }
+};
+
+export const LiveMarker: Story = {
+  render: () => <p><LineMarker line="wise" shape="dot" live/> <LineMarker line="wise" shape="dot"/></p>,
+  play: async ({ canvasElement }) => {
+    const [live, still] = [...canvasElement.querySelectorAll('[aria-hidden]')].map(marker => getComputedStyle(marker, '::after'));
+    await expect(live.animationName).toContain('crossing');
+    await expect(still.content).toBe('none');
+  }
+};

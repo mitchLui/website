@@ -14,7 +14,7 @@ export const RouteLine = ({ children }: PropsWithChildren): ReactElement =>
   <ol className={styles.route}>{children}</ol>;
 
 export const Station = ({ line, continuesAs = line, kind = 'stop', children }: StationProps): ReactElement =>
-  <li className={clsx(styles.station, styles[kind])} aria-current={kind === 'current' ? 'step' : undefined}>
+  <li className={clsx(styles.station, styles[kind])} data-line={line} aria-current={kind === 'current' ? 'step' : undefined}>
     <div className={styles.rail} aria-hidden="true">
       <span className={clsx(styles.segment, styles.above, styles[line])}/>
       <span className={clsx(styles.segment, styles.below, styles[continuesAs])}/>
@@ -23,8 +23,14 @@ export const Station = ({ line, continuesAs = line, kind = 'stop', children }: S
     <div className={styles.content}>{children}</div>
   </li>;
 
-export const LineMarker = ({ line, shape = 'bar' }: { line: LineColor; shape?: 'bar' | 'dot' }): ReactElement =>
-  <span className={clsx(styles.marker, shape === 'dot' && styles.markerDot, styles[line])} aria-hidden="true"/>;
+type LineMarkerProps = {
+  line: LineColor;
+  shape?: 'bar' | 'dot';
+  live?: boolean;
+};
+
+export const LineMarker = ({ line, shape = 'bar', live = false }: LineMarkerProps): ReactElement =>
+  <span className={clsx(styles.marker, shape === 'dot' && styles.markerDot, live && styles.live, styles[line])} data-line={line} aria-hidden="true"/>;
 
 export const Terminus = ({ children }: PropsWithChildren): ReactElement =>
   <li className={clsx(styles.station, styles.terminus)}>
