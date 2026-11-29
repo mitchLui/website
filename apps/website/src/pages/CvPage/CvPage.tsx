@@ -4,11 +4,6 @@ import styles from './CvPage.module.css';
 
 export const CvPage = () =>
   <article className={styles.cv}>
-    <div className={styles.stripe} aria-hidden="true">
-      <span className={styles.wise}/>
-      <span className={styles.education}/>
-      <span className={styles.early}/>
-    </div>
     <header className={styles.header}>
       <div className={styles.identity}>
         <PageTitle>{cv.name}</PageTitle>

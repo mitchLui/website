@@ -4,10 +4,6 @@
   padding-block: var(--page-top) var(--space-16);
 }
 
-.stripe {
-  display: none;
-}
-
 .header {
   display: grid;
   gap: var(--space-6);
@@ -113,10 +109,6 @@
   list-style: disc;
 }
 
-.wise { background-color: var(--color-line-wise); }
-.education { background-color: var(--color-line-education); }
-.early { background-color: var(--color-line-early); }
-
 @page {
   size: A4;
   margin: 0;
@@ -135,20 +127,10 @@
     line-height: 1.36;
   }
 
-  .stripe {
-    display: flex;
-    height: 8px;
-    margin-inline: calc(-1 * var(--gutter));
-  }
-
-  .stripe span:nth-child(1) { flex: 3; }
-  .stripe span:nth-child(2) { flex: 1; }
-  .stripe span:nth-child(3) { flex: 2; }
-
   .header {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 28px;
-    padding-top: 14px;
+    padding-top: 36px;
   }
 
   .header h1 {
