@@ -11,7 +11,7 @@ import styles from './ProjectDetailsPage.module.css';
 
 const Impact = ({ projectId, line }: { projectId: string; line: LineColor }) =>
   <section className={styles.section}>
-    <SectionTitle>Impact</SectionTitle>
+    <SectionTitle stops={[line]} meta={rolesFor(projectId).length === 1 ? '1 role' : `${rolesFor(projectId).length} roles`}>Impact</SectionTitle>
     <RouteLine>
       {rolesFor(projectId).map(role =>
         <Station key={role.title + role.started} line={line} kind={role.ended ? 'stop' : 'current'}>
@@ -84,7 +84,7 @@ export const ProjectDetailsPage = () => {
       {project.kind === 'professional' && <Impact projectId={projectId} line={line}/>}
       {project.content_detailed &&
         <section className={styles.section}>
-          <SectionTitle>About</SectionTitle>
+          <SectionTitle stops={[line]}>About</SectionTitle>
           {project.content_detailed.map((paragraph, index) => <p key={index} className={styles.paragraph}>{paragraph}</p>)}
         </section>}
       <Previously projectId={projectId}/>

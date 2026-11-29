@@ -20,7 +20,7 @@ export const Default: Story = {
 export const SectionHeader: Story = {
   render: () => <ContainerHeader><SectionTitle>Earlier projects</SectionTitle></ContainerHeader>,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: 'Earlier projects' }).parentElement).toHaveStyle({ marginTop: '64px', marginBottom: '32px' });
+    await expect(canvas.getByRole('heading', { name: 'Earlier projects' }).closest('[class*="container-header"]')).toHaveStyle({ marginTop: '64px', marginBottom: '32px' });
   }
 };
 

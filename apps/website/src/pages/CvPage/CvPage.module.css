@@ -163,9 +163,15 @@
     gap: 8px;
   }
 
+  .board {
+    gap: 5px;
+  }
+
+  .board > div:first-child {
+    height: 4px;
+  }
+
   .section h2 {
-    padding-top: 6px;
-    border-top-width: 2.5px;
     font-size: 14px;
     letter-spacing: -0.02em;
   }

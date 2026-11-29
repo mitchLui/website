@@ -22,7 +22,7 @@ export const CvPage = () =>
     </header>
     {cv.sections.map(section =>
       <section key={section.title} className={styles.section}>
-        <SectionTitle>{section.title}</SectionTitle>
+        <SectionTitle stops={section.entries.map(entry => entry.line)} className={styles.board}>{section.title}</SectionTitle>
         <RouteLine>
           {section.entries.map(entry =>
             <Station key={entry.organisation} line={entry.line}>

@@ -18,10 +18,21 @@ export const Page: Story = {
 };
 
 export const Section: Story = {
-  render: () => <SectionTitle id="experience">Experience</SectionTitle>,
-  play: async ({ canvas }) => {
+  render: () => <SectionTitle id="experience" stops={['wise', 'wise', 'education', 'early']} meta="4 stops">Experience</SectionTitle>,
+  play: async ({ canvas, canvasElement }) => {
     const heading = canvas.getByRole('heading', { level: 2, name: 'Experience' });
     await expect(heading).toHaveAttribute('id', 'experience');
-    await expect(heading).toHaveStyle({ borderTopWidth: '3px', borderTopStyle: 'solid', borderTopColor: resolved('color', 'var(--color-text)'), fontSize: resolved('fontSize', 'var(--font-size-title-1)') });
+    await expect(heading).toHaveStyle({ fontSize: resolved('fontSize', 'var(--font-size-title-1)') });
+    await expect(canvas.getByText('4 stops')).toBeVisible();
+    const stripe = [...canvasElement.querySelector('[aria-hidden]')!.children].map(stop => getComputedStyle(stop).backgroundColor);
+    await expect(stripe).toEqual(['wise', 'wise', 'education', 'early'].map(line => resolved('backgroundColor', `var(--color-line-${line})`)));
+  }
+};
+
+export const SectionWithoutLine: Story = {
+  render: () => <SectionTitle>About</SectionTitle>,
+  play: async ({ canvasElement }) => {
+    const stripe = canvasElement.querySelector('[aria-hidden]')!.firstElementChild!;
+    await expect(getComputedStyle(stripe).backgroundColor).toBe(resolved('backgroundColor', 'var(--color-text)'));
   }
 };

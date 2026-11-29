@@ -1,4 +1,4 @@
-import { Button, ProjectTile, RouteLine, SectionTitle, Station, Stop, Terminus, TextLink, Thumbnail } from '@mitchlui/components';
+import { Button, LineColor, ProjectTile, RouteLine, SectionTitle, Station, Stop, Terminus, TextLink, Thumbnail } from '@mitchlui/components';
 import { Intro } from '../../components/Intro/Intro';
 import { projects } from '../../data/projects';
 import { Role, rolesFor } from '../../data/roles';
@@ -9,6 +9,11 @@ import { projectHref } from '../../data/links';
 import styles from './HomePage.module.css';
 
 const [currentRole, ...earlierRoles] = rolesFor('wise');
+const experienceStops: LineColor[] = [
+  ...rolesFor('wise').map((): LineColor => 'wise'),
+  'education',
+  ...internships.map((): LineColor => 'early')
+];
 const wiseTeam = projects.wise.kind === 'professional' ? projects.wise.team : undefined;
 
 const CurrentRole = ({ role }: { role: Role }) =>
@@ -25,7 +30,7 @@ export const HomePage = () =>
   <div className={styles.page}>
     <Intro/>
     <section aria-labelledby="experience" className={styles.experience}>
-      <SectionTitle id="experience">Experience</SectionTitle>
+      <SectionTitle id="experience" stops={experienceStops} meta={`${experienceStops.length + 1} stops`}>Experience</SectionTitle>
       <RouteLine>
         <Station line="wise" kind="current">
           <CurrentRole role={currentRole}/>
