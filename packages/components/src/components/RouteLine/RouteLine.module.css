@@ -50,6 +50,10 @@
   display: none;
 }
 
+.station[data-line='wise'] + .station .above { background-color: var(--color-line-wise); }
+.station[data-line='education'] + .station .above { background-color: var(--color-line-education); }
+.station[data-line='early'] + .station .above { background-color: var(--color-line-early); }
+
 .wise { background-color: var(--color-line-wise); }
 .education { background-color: var(--color-line-education); }
 .early { background-color: var(--color-line-early); }

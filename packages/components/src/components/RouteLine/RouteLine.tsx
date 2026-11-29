@@ -6,18 +6,18 @@ export type LineColor = 'wise' | 'education' | 'early';
 
 type StationProps = PropsWithChildren<{
   line: LineColor;
-  continuesAs?: LineColor;
   kind?: 'stop' | 'current' | 'interchange';
 }>;
 
 export const RouteLine = ({ children }: PropsWithChildren): ReactElement =>
   <ol className={styles.route}>{children}</ol>;
 
-export const Station = ({ line, continuesAs = line, kind = 'stop', children }: StationProps): ReactElement =>
+// `line` is the line leaving this station; the segment above it takes the previous station's line, so colours change exactly at stations.
+export const Station = ({ line, kind = 'stop', children }: StationProps): ReactElement =>
   <li className={clsx(styles.station, styles[kind])} data-line={line} aria-current={kind === 'current' ? 'step' : undefined}>
     <div className={styles.rail} aria-hidden="true">
-      <span className={clsx(styles.segment, styles.above, styles[line])}/>
-      <span className={clsx(styles.segment, styles.below, styles[continuesAs])}/>
+      <span className={clsx(styles.segment, styles.above)}/>
+      <span className={clsx(styles.segment, styles.below, styles[line])}/>
       <span className={styles.dot}/>
     </div>
     <div className={styles.content}>{children}</div>

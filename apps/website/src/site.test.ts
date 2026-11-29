@@ -185,6 +185,22 @@ describe('visiting the site in a browser', () => {
     }
   }, 180_000);
 
+  test('changes route colours only at stations, on every page with a route', async () => {
+    const routed = htmlPages().filter(([, html]) => html.includes('data-line=')).map(([route]) => route);
+    expect(routed).toEqual(expect.arrayContaining(['/', '/cv/', '/work/wise/']));
+    for (const route of routed) {
+      const page = await openPage(route);
+      const breaks = await page.locator('ol').evaluateAll(routes => routes.flatMap(route => {
+        const stations = [...route.children].filter(station => station.hasAttribute('data-line'));
+        const colour = (station: Element, segment: number) => getComputedStyle(station.querySelectorAll('[aria-hidden] > span')[segment]).backgroundColor;
+        return stations.slice(1).flatMap((station, index) =>
+          colour(station, 0) === colour(stations[index], 1) ? [] : [`${station.textContent!.slice(0, 40)}: ${colour(stations[index], 1)} then ${colour(station, 0)}`]);
+      }));
+      expect(breaks, route).toEqual([]);
+      await page.close();
+    }
+  });
+
   test('marks the current section in the nav', async () => {
     const page = await openPage('/work/hpc/');
     await expect(page.locator('header').getByRole('link', { name: 'Work' }).getAttribute('aria-current')).resolves.toBe('page');

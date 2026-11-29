@@ -15,8 +15,8 @@ const Career = () =>
   <RouteLine>
     <Station line="wise" kind="current"><h3>Senior Software Engineer</h3><p>Jun 2026 – now</p></Station>
     <Station line="wise"><h3>Software Engineer</h3><p>Jun 2025 – Jun 2026</p></Station>
-    <Station line="wise" continuesAs="education"><h3>Graduate Software Engineer</h3><p>Sep 2023 – Jun 2025</p></Station>
-    <Station line="education" continuesAs="early" kind="interchange"><h3>University of Bristol</h3><p>Graduated 2023</p></Station>
+    <Station line="education"><h3>Graduate Software Engineer</h3><p>Sep 2023 – Jun 2025</p></Station>
+    <Station line="early" kind="interchange"><h3>University of Bristol</h3><p>Graduated 2023</p></Station>
     <Station line="early"><h3>Intern · Asiabots</h3><p>Jun – Sep 2020</p></Station>
     <Terminus><h3>Hong Kong</h3></Terminus>
   </RouteLine>;
@@ -99,13 +99,30 @@ export const Marker: Story = {
 export const SameLineColoursInBothThemes: Story = {
   render: () =>
     <RouteLine>
-      <Station line="wise" continuesAs="education">Wise</Station>
+      <Station line="wise">Wise</Station>
+      <Station line="education">Bristol</Station>
       <Station line="early">Early</Station>
     </RouteLine>,
   play: async ({ canvasElement }) => {
-    const [first, second] = [...canvasElement.querySelectorAll('li')].map(station => [...station.querySelectorAll<HTMLElement>('[aria-hidden] > span')]);
+    const segments = [...canvasElement.querySelectorAll('li')].map(station => [...station.querySelectorAll<HTMLElement>('[aria-hidden] > span')]);
     const colour = (segment: HTMLElement) => getComputedStyle(segment).backgroundColor;
-    await expect([colour(first[0]), colour(first[1]), colour(second[0])]).toEqual(['rgb(0, 119, 75)', 'rgb(43, 92, 138)', 'rgb(154, 74, 18)']);
+    await expect(segments.map(([, below]) => colour(below))).toEqual(['rgb(0, 119, 75)', 'rgb(43, 92, 138)', 'rgb(237, 29, 36)']);
+  }
+};
+
+export const ColourChangesAtStations: Story = {
+  render: () =>
+    <RouteLine>
+      <Station line="wise">Wise</Station>
+      <Station line="early">Internship</Station>
+      <Station line="early">Asiabots</Station>
+    </RouteLine>,
+  play: async ({ canvasElement }) => {
+    const segments = [...canvasElement.querySelectorAll('li')].map(station => [...station.querySelectorAll<HTMLElement>('[aria-hidden] > span')]);
+    const colour = (segment: HTMLElement) => getComputedStyle(segment).backgroundColor;
+    for (let index = 1; index < segments.length; index++) {
+      await expect(colour(segments[index][0])).toBe(colour(segments[index - 1][1]));
+    }
   }
 };
 

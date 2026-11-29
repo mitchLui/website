@@ -36,7 +36,7 @@ export const HomePage = () =>
           <CurrentRole role={currentRole}/>
         </Station>
         {earlierRoles.map((role, index) =>
-          <Station key={role.started} line="wise" continuesAs={index === earlierRoles.length - 1 ? 'education' : 'wise'}>
+          <Station key={role.started} line={index === earlierRoles.length - 1 ? 'education' : 'wise'}>
             <Stop period={formatPeriod(role.started, role.ended)} title={role.title} className={styles.measure}><p>{role.impact[0]}</p></Stop>
           </Station>
         )}
@@ -46,8 +46,8 @@ export const HomePage = () =>
             {educationTiles.map(tile => <li key={tile.href + tile.title}><ProjectTile {...tile}/></li>)}
           </ul>
         </Station>
-        {internships.map(([id, project], index) =>
-          <Station key={id} line={index === 0 ? 'education' : 'early'} continuesAs="early">
+        {internships.map(([id, project]) =>
+          <Station key={id} line="early">
             <Stop
               period={formatPeriod(project.started, project.ended)}
               title={<TextLink quiet to={projectHref(id)}>Intern · {project.company}</TextLink>}
