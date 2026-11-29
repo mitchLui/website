@@ -1,5 +1,5 @@
-import React from 'react';
-import type { LineColor } from '@mitchlui/components';
+import type { LineColor, TagColor } from '@mitchlui/components';
+import { formatPeriod } from './dates';
 
 type ProjectBase = {
   title: string;
@@ -10,7 +10,7 @@ type ProjectBase = {
   ended?: string;
   technologies: string[];
   awards?: string[];
-  content_detailed?: Array<React.ReactElement | string>;
+  content_detailed?: string[];
   git_url?: string;
   website?: string;
   highlight?: boolean;
@@ -228,4 +228,16 @@ export const lineFor = (id: string, project: Project): LineColor => {
     return 'wise';
   }
   return project.kind === 'professional' ? 'early' : 'education';
+};
+
+export const kindTags: Record<Project['kind'], { label: string; color: TagColor }> = {
+  professional: { label: 'Professional', color: 'green' },
+  academic: { label: 'Academic', color: 'blue' },
+  hackathon: { label: 'Hackathon', color: 'orange' },
+  personal: { label: 'Personal', color: 'olive' }
+};
+
+export const projectEyebrow = (project: Project) => {
+  const period = formatPeriod(project.started, project.ended);
+  return project.kind === 'professional' ? period : `${kindTags[project.kind].label} · ${period}`;
 };

@@ -1,5 +1,5 @@
 import { HomePage } from '../pages/HomePage/HomePage';
-import { pageMeta, personSchema } from '../meta/meta';
+import { pageMeta, personSchema } from '../meta';
 
 export const meta = () => [
   ...pageMeta({

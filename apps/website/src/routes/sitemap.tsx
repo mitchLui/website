@@ -1,5 +1,5 @@
 import { SitemapPage } from '../pages/SitemapPage/SitemapPage';
-import { pageMeta } from '../meta/meta';
+import { pageMeta } from '../meta';
 
 export const meta = () => pageMeta({
   title: 'Sitemap | Mitch Lui',

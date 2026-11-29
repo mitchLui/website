@@ -1,10 +1,10 @@
 import { useParams } from 'react-router';
 import { NotFoundPage } from '../NotFoundPage/NotFoundPage';
-import { BackButton, Button, Eyebrow, Fact, Facts, LineColor, NewTabHint, PageTitle, ProjectTile, RouteLine, SectionTitle, Station, Stop, Thumbnail, externalLink } from '@mitchlui/components';
-import { Project, lineFor, projects } from '../../data/projects';
+import { BackButton, Button, Eyebrow, Fact, Facts, LineColor, PageTitle, ProjectTile, RouteLine, SectionTitle, Station, Stop, Thumbnail } from '@mitchlui/components';
+import { Project, lineFor, projectEyebrow, projects } from '../../data/projects';
 import { formatPeriod } from '../../data/dates';
 import { rolesFor } from '../../data/roles';
-import { imageFor, kindTags } from '../../data/cards';
+import { imageFor } from '../../data/cards';
 import { previousProject } from '../../data/line';
 import { projectHref } from '../../data/links';
 import styles from './ProjectDetailsPage.module.css';
@@ -66,7 +66,7 @@ export const ProjectDetailsPage = () => {
     <article className={styles.page}>
       <BackButton to="/work/" text="All work"/>
       <header className={styles.header}>
-        <Eyebrow line={line}>{project.kind === 'professional' ? '' : `${kindTags[project.kind].label} · `}{formatPeriod(project.started, project.ended)}</Eyebrow>
+        <Eyebrow line={line}>{projectEyebrow(project)}</Eyebrow>
         <PageTitle>{project.title}</PageTitle>
         <p className={styles.headline}>{project.headline}</p>
       </header>
@@ -76,8 +76,8 @@ export const ProjectDetailsPage = () => {
           <ProjectFacts projectId={projectId} project={project}/>
           {(project.website || project.git_url) &&
             <div className={styles.actions}>
-              {project.website && <Button as="a" to={project.website} {...externalLink}>Website<NewTabHint/></Button>}
-              {project.git_url && <Button as="a" variant="secondary" to={project.git_url} {...externalLink}>GitHub<NewTabHint/></Button>}
+              {project.website && <Button as="a" to={project.website} external>Website</Button>}
+              {project.git_url && <Button as="a" variant="secondary" to={project.git_url} external>GitHub</Button>}
             </div>}
         </aside>
       </div>
@@ -85,7 +85,7 @@ export const ProjectDetailsPage = () => {
       {project.content_detailed &&
         <section className={styles.section}>
           <SectionTitle stops={[line]}>About</SectionTitle>
-          {project.content_detailed.map((paragraph, index) => <p key={index} className={styles.paragraph}>{paragraph}</p>)}
+          {project.content_detailed.map(paragraph => <p key={paragraph} className={styles.paragraph}>{paragraph}</p>)}
         </section>}
       <Previously projectId={projectId}/>
     </article>

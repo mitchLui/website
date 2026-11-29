@@ -19,14 +19,6 @@
   border-radius: var(--radius-full);
 }
 
-.stripe span {
-  flex: 1;
-  background-color: var(--color-text);
-}
-
-.stripe .wise { background-color: var(--color-line-wise); }
-.stripe .education { background-color: var(--color-line-education); }
-.stripe .early { background-color: var(--color-line-early); }
 
 .name {
   display: flex;

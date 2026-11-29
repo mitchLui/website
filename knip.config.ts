@@ -9,7 +9,9 @@ const config: KnipConfig = {
   workspaces: {
     'apps/website': {
       // The share card script loads this module through Vite, which knip can't follow.
-      entry: ['src/data/shareCards.ts']
+      entry: ['src/data/shareCards.ts'],
+      // Types for scripts/*.mjs imported by the TypeScript tests.
+      ignore: ['scripts/*.d.mts']
     }
   },
   // React Router generates route types during typecheck, which runs after knip in CI.

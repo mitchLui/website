@@ -9,7 +9,7 @@ Senior Software Engineer on Wise Business, building the permissions, money movem
 
 ## Experience
 
-### Wise · Business Account Management Team, UK
+### Wise · Business Account Management Team, UK {wise}
 
 - Senior Software Engineer | Jun 2026 – Present
 - Software Engineer | Jun 2025 – Jun 2026
@@ -26,7 +26,7 @@ Other contributions
 - Encouraged engineers to consider business use-cases by giving talks on access control and developed a framework based on Storybook and Chromatic for testing what the customer should see based on their level of access which is used by all web engineers at Wise
 - Rebuilt the backoffice for managing feature flags which improved productivity and reduced technical debt
 
-### Wise · Spend Business Experience Team, UK
+### Wise · Spend Business Experience Team, UK {early}
 
 - Software Engineer Intern | Jun 2022 – Sep 2022
 
@@ -35,7 +35,7 @@ Other contributions
 - Contributed to multiple projects such as custom business debit card logos and the ability to edit card delivery address on web, reducing over 300 customer service contacts a month
 - Assisted engineers in refactoring codebases, refreshing animation assets and user interface, resulting in parity of features between all platforms
 
-### Asiabots Limited, Hong Kong
+### Asiabots Limited, Hong Kong {early}
 
 - Software Engineer Intern | Jun 2020 – Sep 2020, part-time through 2021
 
@@ -46,7 +46,7 @@ Other contributions
 
 ## Education
 
-### University of Bristol
+### University of Bristol {education}
 
 - BSc Computer Science | Oct 2020 – Jul 2023
 

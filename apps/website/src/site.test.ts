@@ -1,5 +1,4 @@
-import { createServer, Server } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import axe from 'axe-core';
@@ -8,36 +7,13 @@ import { redirects } from './data/redirects';
 import { projects } from './data/projects';
 import { rolesFor } from './data/roles';
 import { formatPeriod } from './data/dates';
-import { siteUrl } from './meta/meta';
+import { siteUrl } from './meta';
+import { buildDirectory as client, serveBuild } from '../scripts/serve-build.mjs';
 
-const client = path.join(import.meta.dirname, '../build/client');
-const contentTypes: Record<string, string> = {
-  '.html': 'text/html',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.json': 'application/json',
-  '.xml': 'application/xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.webp': 'image/webp'
-};
-
-let server: Server;
+let server: { origin: string; close: () => void };
 let browser: Browser;
 let origin: string;
 const site = new Map<string, string>();
-
-const serveBuild = () => createServer(async (request, response) => {
-  let file = path.join(client, decodeURIComponent(new URL(request.url!, 'http://localhost').pathname));
-  try {
-    if ((await stat(file)).isDirectory()) {
-      file = path.join(file, 'index.html');
-    }
-    response.writeHead(200, { 'content-type': contentTypes[path.extname(file)] ?? 'application/octet-stream' }).end(await readFile(file));
-  } catch {
-    response.writeHead(404).end();
-  }
-});
 
 const linksIn = (html: string) => [...html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)].map(([, href]) => href);
 
@@ -64,8 +40,8 @@ const indexedPages = () => htmlPages().filter(([, html]) => !isUnlisted(html));
 const metaContent = (html: string, attribute: string) => html.match(new RegExp(`<meta ${attribute} content="([^"]*)"`))?.[1];
 
 beforeAll(async () => {
-  server = serveBuild().listen(0);
-  origin = `http://localhost:${(server.address() as { port: number }).port}`;
+  server = await serveBuild();
+  origin = server.origin;
   browser = await chromium.launch();
   await crawl('/');
   await crawl('/not-found/');

@@ -24,3 +24,14 @@ export const Quiet: Story = {
     await expect(getComputedStyle(canvas.getByRole('link')).textDecorationColor).toBe('rgba(0, 0, 0, 0)');
   }
 };
+
+export const External: Story = {
+  args: { external: true },
+  render: args => <p>I’m a Senior Software Engineer on <TextLink {...args}/>’s Business Account Management team.</p>,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Wise (opens in a new tab)' });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noreferrer');
+    await expect(link.lastElementChild!.getBoundingClientRect()).toMatchObject({ width: 1, height: 1 });
+  }
+};

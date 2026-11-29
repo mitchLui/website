@@ -1,5 +1,7 @@
 import { ReactElement } from 'react';
 import text from '../../styles/text.module.css';
 
-export const NewTabHint = ({ format }: { format?: string }): ReactElement =>
-  <span className={text.visuallyHidden}>{` (${format ? `${format}, ` : ''}opens in a new tab)`}</span>;
+export const externalLink = { target: '_blank', rel: 'noreferrer' } as const;
+
+export const NewTabHint = (): ReactElement =>
+  <span className={text.visuallyHidden}> (opens in a new tab)</span>;

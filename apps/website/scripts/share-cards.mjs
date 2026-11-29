@@ -1,4 +1,5 @@
 import { mkdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
@@ -12,7 +13,8 @@ const { shareCards } = await vite.ssrLoadModule('/src/data/shareCards.ts');
 await vite.close();
 
 const tokens = await readFile(path.join(app, '../../packages/components/src/styles/tokens.css'), 'utf8');
-const font = await fileUrl(path.join(app, '../../packages/components/node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2'), 'font/woff2');
+const fromComponents = createRequire(path.join(app, '../../packages/components/package.json'));
+const font = await fileUrl(fromComponents.resolve('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2'), 'font/woff2');
 const avatar = await fileUrl(path.join(client, 'logo192.png'), 'image/png');
 const template = await readFile(path.join(import.meta.dirname, 'share-card.html'), 'utf8');
 

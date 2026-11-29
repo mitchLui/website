@@ -1,5 +1,5 @@
 import { CvPage } from '../pages/CvPage/CvPage';
-import { pageMeta } from '../meta/meta';
+import { pageMeta } from '../meta';
 
 export const meta = () => pageMeta({
   title: 'CV | Mitch Lui',

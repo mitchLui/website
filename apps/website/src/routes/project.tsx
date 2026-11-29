@@ -1,6 +1,6 @@
 import { ProjectDetailsPage } from '../pages/ProjectDetailsPage/ProjectDetailsPage';
 import { projects } from '../data/projects';
-import { notFoundMeta, pageMeta } from '../meta/meta';
+import { notFoundMeta, pageMeta } from '../meta';
 import { projectHref } from '../data/links';
 import { shareCardPath } from '../data/shareCards';
 import type { Route } from './+types/project';

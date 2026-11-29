@@ -78,7 +78,6 @@
 }
 
 .route {
-  --line: var(--color-text);
   --rail-width: 28px;
   gap: var(--space-3);
   padding: 0;
@@ -97,10 +96,6 @@
     --rail-width: 44px;
   }
 }
-
-.wise { --line: var(--color-line-wise); }
-.education { --line: var(--color-line-education); }
-.early { --line: var(--color-line-early); }
 
 .track {
   display: inline-flex;
@@ -124,7 +119,7 @@
   width: var(--rail-width);
   height: 4px;
   margin-left: -1px;
-  background-color: var(--line);
+  background-color: var(--line, var(--color-text));
   transition: width var(--duration-slow) var(--ease-enter);
 }
 
@@ -132,7 +127,7 @@
   width: 0;
   height: 0;
   border-block: 6px solid transparent;
-  border-left: 9px solid var(--line);
+  border-left: 9px solid var(--line, var(--color-text));
 }
 
 .back {

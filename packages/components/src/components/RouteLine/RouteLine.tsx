@@ -17,7 +17,7 @@ export const Station = ({ line, kind = 'stop', children }: StationProps): ReactE
   <li className={clsx(styles.station, styles[kind])} data-line={line} aria-current={kind === 'current' ? 'step' : undefined}>
     <div className={styles.rail} aria-hidden="true">
       <span className={clsx(styles.segment, styles.above)}/>
-      <span className={clsx(styles.segment, styles.below, styles[line])}/>
+      <span className={clsx(styles.segment, styles.below)}/>
       <span className={styles.dot}/>
     </div>
     <div className={styles.content}>{children}</div>
@@ -30,7 +30,7 @@ type LineMarkerProps = {
 };
 
 export const LineMarker = ({ line, shape = 'bar', live = false }: LineMarkerProps): ReactElement =>
-  <span className={clsx(styles.marker, shape === 'dot' && styles.markerDot, live && styles.live, styles[line])} data-line={line} aria-hidden="true"/>;
+  <span className={clsx(styles.marker, shape === 'dot' && styles.markerDot, live && styles.live)} data-line={line} aria-hidden="true"/>;
 
 export const Terminus = ({ children }: PropsWithChildren): ReactElement =>
   <li className={clsx(styles.station, styles.terminus)}>

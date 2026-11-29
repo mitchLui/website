@@ -3,6 +3,9 @@ name: Deploy to Production
 on:
   push:
     branches: [main]
+  schedule:
+    # Rebuild on 1 January so the footer's copyright year moves on even without a push.
+    - cron: '0 6 1 1 *'
 
 jobs:
   build-and-deploy:
