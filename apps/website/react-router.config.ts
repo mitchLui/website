@@ -9,6 +9,7 @@ export default {
   prerender: [
     '/',
     '/work',
+    '/cv',
     '/sitemap',
     '/sitemap.xml',
     '/not-found',
