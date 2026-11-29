@@ -1,5 +1,5 @@
 import type { ArchiveEntry, Image, ProjectCardProps } from '@mitchlui/components';
-import { Project } from './projects';
+import { Project, lineFor } from './projects';
 import { rolesFor } from './roles';
 import { formatMonth } from './dates';
 import { projectHref } from './links';
@@ -23,7 +23,8 @@ export const toProjectCard = (id: string, project: Project): ProjectCardProps =>
   href: projectHref(id),
   image: imageFor(project),
   highlights: project.kind === 'professional' ? rolesFor(id)[0]?.impact : undefined,
-  codeUrl: project.git_url
+  codeUrl: project.git_url,
+  line: lineFor(id, project)
 });
 
 export const toArchiveEntry = (id: string, project: Project): ArchiveEntry => ({

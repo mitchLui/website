@@ -16,7 +16,7 @@ const CurrentRole = ({ role }: { role: Role }) =>
     <Stop current period={formatPeriod(role.started, role.ended)} title={role.title} className={styles.measure}>
       <p className={styles.team}>Wise · {wiseTeam}</p>
       <p>{role.impact[0]}</p>
-      <Button as="a" variant="outline" arrow to={projectHref('wise')}>Read more</Button>
+      <Button as="a" variant="route" line="wise" to={projectHref('wise')}>Read more</Button>
     </Stop>
     <Thumbnail image={imageFor(projects.wise)}/>
   </div>;

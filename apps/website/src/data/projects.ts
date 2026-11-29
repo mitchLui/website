@@ -1,4 +1,5 @@
 import React from 'react';
+import type { LineColor } from '@mitchlui/components';
 
 type ProjectBase = {
   title: string;
@@ -221,3 +222,10 @@ const entries = Object.entries(projects);
 export const professionalProjects = entries.filter(([, project]) => project.kind === 'professional');
 
 export const archivedProjects = entries.filter(([, project]) => project.kind !== 'professional');
+
+export const lineFor = (id: string, project: Project): LineColor => {
+  if (id === 'wise') {
+    return 'wise';
+  }
+  return project.kind === 'professional' ? 'early' : 'education';
+};

@@ -31,19 +31,19 @@ export const AsLink: Story = {
 export const Variants: Story = {
   args: { as: 'button', children: 'Primary' },
   render: () =>
-    <div style={{ display: 'flex', gap: 'var(--space-3)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
       <Button as="button">Primary</Button>
       <Button as="button" variant="secondary">Secondary</Button>
       <Button as="button" variant="tertiary">Tertiary</Button>
-      <Button as="button" variant="outline">Outline</Button>
+      <Button as="button" variant="route" line="education">Route</Button>
     </div>,
   play: async ({ canvas }) => {
-    const fill = (name: string) => getComputedStyle(canvas.getByRole('button', { name })).backgroundColor;
-    await expect(fill('Primary')).toBe(resolved('backgroundColor', 'var(--color-brand)'));
-    await expect(fill('Secondary')).toBe(resolved('backgroundColor', 'var(--color-brand-tint)'));
-    await expect(fill('Tertiary')).toBe('rgba(0, 0, 0, 0)');
-    await expect(fill('Outline')).toBe('rgba(0, 0, 0, 0)');
-    await expect(getComputedStyle(canvas.getByRole('button', { name: 'Outline' })).boxShadow).toContain(resolved('color', 'var(--color-text)'));
+    const style = (name: string) => getComputedStyle(canvas.getByRole('button', { name }));
+    await expect(style('Primary').backgroundColor).toBe(resolved('backgroundColor', 'var(--color-text)'));
+    await expect(style('Primary').color).toBe(resolved('color', 'var(--color-bg)'));
+    await expect(style('Secondary').backgroundColor).toBe(resolved('backgroundColor', 'var(--color-surface-sunken)'));
+    await expect(style('Tertiary').textDecorationLine).toBe('underline');
+    await expect(style('Route').backgroundColor).toBe('rgba(0, 0, 0, 0)');
   }
 };
 
@@ -59,29 +59,24 @@ export const Back: Story = {
   args: { as: 'a', to: '/work', children: 'All work' },
   render: () => <BackButton to="/work" text="All work"/>,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: 'All work' })).toHaveAttribute('href', '/work');
+    const link = canvas.getByRole('link', { name: 'All work' });
+    await expect(link).toHaveAttribute('href', '/work');
+    const track = link.querySelector('[aria-hidden]')!.getBoundingClientRect();
+    const text = document.createRange();
+    text.selectNodeContents(link.firstChild!);
+    await expect(track.right).toBeLessThanOrEqual(text.getBoundingClientRect().left);
   }
 };
 
-const xHeightCentre = (element: HTMLElement) => {
-  const style = getComputedStyle(element);
-  const context = document.createElement('canvas').getContext('2d')!;
-  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  const metrics = context.measureText('x');
-  const range = document.createRange();
-  range.selectNodeContents([...element.childNodes].find(node => node.nodeType === Node.TEXT_NODE)!);
-  const line = range.getBoundingClientRect();
-  const baseline = line.top + (line.height - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2 + metrics.fontBoundingBoxAscent;
-  return baseline - metrics.actualBoundingBoxAscent / 2;
-};
-
-export const WithIcon: Story = {
-  args: { as: 'a', to: '/work', variant: 'outline', arrow: true, children: 'Read more' },
+export const ReadMore: Story = {
+  args: { as: 'a', to: '/work/wise/', variant: 'route', line: 'wise', children: 'Read more' },
   play: async ({ canvas }) => {
-    await document.fonts.ready;
     const link = canvas.getByRole('link', { name: 'Read more' });
-    await expect(link.lastElementChild).toHaveAttribute('aria-hidden', 'true');
-    const icon = link.querySelector('svg')!.getBoundingClientRect();
-    await expect(Math.abs(icon.top + icon.height / 2 - xHeightCentre(link))).toBeLessThan(0.5);
+    const track = link.querySelector<HTMLElement>('[aria-hidden]')!;
+    const [stop, rail] = [...track.children] as HTMLElement[];
+    await expect(getComputedStyle(rail).backgroundColor).toBe(resolved('backgroundColor', 'var(--color-line-wise)'));
+    await expect(getComputedStyle(stop).backgroundColor).toBe(resolved('backgroundColor', 'var(--color-station-fill)'));
+    await expect(track.getBoundingClientRect().width).toBe(66);
+    await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   }
 };

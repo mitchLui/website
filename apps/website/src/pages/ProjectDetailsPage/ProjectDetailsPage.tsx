@@ -1,11 +1,11 @@
 import { useParams } from 'react-router';
 import { NotFoundPage } from '../NotFoundPage/NotFoundPage';
 import { BackButton, Button, Eyebrow, Fact, Facts, LineColor, NewTabHint, PageTitle, ProjectTile, RouteLine, SectionTitle, Station, Stop, Thumbnail, externalLink } from '@mitchlui/components';
-import { Project, projects } from '../../data/projects';
+import { Project, lineFor, projects } from '../../data/projects';
 import { formatPeriod } from '../../data/dates';
 import { rolesFor } from '../../data/roles';
 import { imageFor, kindTags } from '../../data/cards';
-import { lineFor, previousProject } from '../../data/line';
+import { previousProject } from '../../data/line';
 import { projectHref } from '../../data/links';
 import styles from './ProjectDetailsPage.module.css';
 
