@@ -1,5 +1,5 @@
 import { indexedPaths } from '../data/links';
-import { siteUrl } from '../meta/meta';
+import { siteUrl } from '../meta';
 
 const urls = indexedPaths.map(path => `  <url><loc>${siteUrl}${path}</loc></url>`).join('\n');
 

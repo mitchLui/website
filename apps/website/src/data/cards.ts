@@ -1,15 +1,8 @@
 import type { ArchiveEntry, Image, ProjectCardProps } from '@mitchlui/components';
-import { Project, lineFor } from './projects';
+import { Project, kindTags, lineFor } from './projects';
 import { rolesFor } from './roles';
 import { formatMonth } from './dates';
 import { projectHref } from './links';
-
-export const kindTags: Record<Project['kind'], NonNullable<ArchiveEntry['tag']>> = {
-  professional: { label: 'Professional', color: 'green' },
-  academic: { label: 'Academic', color: 'blue' },
-  hackathon: { label: 'Hackathon', color: 'orange' },
-  personal: { label: 'Personal', color: 'olive' }
-};
 
 export const imageFor = (project: Project): Image => ({
   src: `/project-assets/png/${project.thumbnail}.png`,

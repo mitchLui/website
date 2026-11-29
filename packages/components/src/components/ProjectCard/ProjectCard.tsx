@@ -2,8 +2,6 @@ import { ReactElement } from 'react';
 import { Button } from '../Button/Button';
 import type { LineColor } from '../RouteLine/RouteLine';
 import { Image, Thumbnail } from '../Thumbnail/Thumbnail';
-import { externalLink } from '../../links';
-import { NewTabHint } from '../NewTabHint/NewTabHint';
 import styles from './ProjectCard.module.css';
 
 export type ProjectCardProps = {
@@ -30,6 +28,6 @@ export const ProjectCard = ({ title, headline, href, image, highlights = [], cod
     </div>
     <footer>
       <Button as="a" variant="route" line={line} className={styles.cardLink} to={href}>Read more</Button>
-      {codeUrl && <Button as="a" variant="tertiary" className={styles.aboveCardLink} to={codeUrl} {...externalLink}>Code<NewTabHint/></Button>}
+      {codeUrl && <Button as="a" variant="tertiary" className={styles.aboveCardLink} to={codeUrl} external>Code</Button>}
     </footer>
   </article>;

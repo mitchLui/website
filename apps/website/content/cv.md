@@ -5,13 +5,11 @@ website: https://mitchlui.dev
 email: mitch@mitchlui.dev
 ---
 
-Full-stack engineer with a meticulous attention to detail and a can-do attitude who’s willing to pick up new skills to solve interesting problems.
-
-Born and raised in Hong Kong, I moved to the UK 7 years ago to pursue a career in software engineering and I’ve successfully carved out a niche for myself in the payments industry by working at Wise and keeping myself informed of advancements in payment methods and technology.
+Senior Software Engineer on Wise Business, building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
 
 ## Experience
 
-### Wise · Business Account Management Team, UK
+### Wise · Business Account Management Team, UK {wise}
 
 - Senior Software Engineer | Jun 2026 – Present
 - Software Engineer | Jun 2025 – Jun 2026
@@ -28,7 +26,7 @@ Other contributions
 - Encouraged engineers to consider business use-cases by giving talks on access control and developed a framework based on Storybook and Chromatic for testing what the customer should see based on their level of access which is used by all web engineers at Wise
 - Rebuilt the backoffice for managing feature flags which improved productivity and reduced technical debt
 
-### Wise · Spend Business Experience Team, UK
+### Wise · Spend Business Experience Team, UK {early}
 
 - Software Engineer Intern | Jun 2022 – Sep 2022
 
@@ -37,7 +35,7 @@ Other contributions
 - Contributed to multiple projects such as custom business debit card logos and the ability to edit card delivery address on web, reducing over 300 customer service contacts a month
 - Assisted engineers in refactoring codebases, refreshing animation assets and user interface, resulting in parity of features between all platforms
 
-### Asiabots Limited, Hong Kong
+### Asiabots Limited, Hong Kong {early}
 
 - Software Engineer Intern | Jun 2020 – Sep 2020, part-time through 2021
 
@@ -48,7 +46,7 @@ Other contributions
 
 ## Education
 
-### University of Bristol
+### University of Bristol {education}
 
 - BSc Computer Science | Oct 2020 – Jul 2023
 

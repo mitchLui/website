@@ -9,7 +9,7 @@ const meta = {
     links: [
       { label: 'Home', href: '/' },
       { label: 'Work', href: '/work' },
-      { label: 'CV', href: '/cv.pdf', external: true }
+      { label: 'CV', href: '/cv/' }
     ]
   }
 } satisfies Meta<typeof NavBar>;
@@ -45,15 +45,6 @@ export const TrailingSlashLinks: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
     await expect(canvas.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
-  }
-};
-
-export const ExternalLink: Story = {
-  play: async ({ canvas }) => {
-    const cv = canvas.getByRole('link', { name: 'CV (opens in a new tab)' });
-    await expect(cv).toHaveAttribute('target', '_blank');
-    await expect(cv).toHaveAttribute('rel', 'noreferrer');
-    await expect(canvas.getByRole('link', { name: 'Work' })).not.toHaveAttribute('target');
   }
 };
 

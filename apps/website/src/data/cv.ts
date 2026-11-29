@@ -8,6 +8,7 @@ type CvEntry = { organisation: string; line: LineColor; roles: CvRole[]; groups:
 type CvSection = { title: string; entries: CvEntry[] };
 
 const role = /^(.+?)\s+\|\s+(.+)$/;
+const organisation = /^(.+?)\s+\{(wise|education|early)\}$/;
 
 const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
 
@@ -15,14 +16,6 @@ const details = Object.fromEntries(frontMatter.split('\n').map(line => {
   const [key, ...value] = line.split(': ');
   return [key.trim(), value.join(': ').trim()];
 }));
-
-// Matches the home page route: the current Wise team rides the Wise line, earlier jobs the early line, study the education line.
-const lineFor = (section: string, index: number): LineColor => {
-  if (section === 'Education') {
-    return 'education';
-  }
-  return index === 0 ? 'wise' : 'early';
-};
 
 const summary: string[] = [];
 const sections: CvSection[] = [];
@@ -33,7 +26,11 @@ for (const token of lexer(body)) {
   if (token.type === 'heading' && token.depth === 2) {
     sections.push({ title: token.text, entries: [] });
   } else if (token.type === 'heading' && token.depth === 3 && section) {
-    section.entries.push({ organisation: token.text, line: lineFor(section.title, section.entries.length), roles: [], groups: [] });
+    const [, name, line] = token.text.match(organisation) ?? [];
+    if (!name) {
+      throw new Error(`cv.md: end "### ${token.text}" with its line, {wise}, {education} or {early}.`);
+    }
+    section.entries.push({ organisation: name, line: line as LineColor, roles: [], groups: [] });
   } else if (token.type === 'paragraph') {
     if (entry) {
       entry.groups.push({ label: token.text, points: [] });

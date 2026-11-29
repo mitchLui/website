@@ -11,7 +11,7 @@ const meta = {
     stamp: '呂家天',
     links: [
       { label: 'Work', href: '/work' },
-      { label: 'CV', href: '/cv.pdf', external: true },
+      { label: 'CV', href: '/cv/' },
       { label: 'Sitemap', href: '/sitemap' }
     ]
   }
@@ -26,9 +26,8 @@ export const Default: Story = {
     await expect(canvas.getByText('呂家天')).toHaveAttribute('lang', 'zh-Hant');
     const nav = canvas.getByRole('navigation', { name: 'Footer' });
     await expect([...nav.querySelectorAll('a')].map(link => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Work', '/work'], ['CV (opens in a new tab)', '/cv.pdf'], ['Sitemap', '/sitemap']
+      ['Work', '/work'], ['CV', '/cv/'], ['Sitemap', '/sitemap']
     ]);
-    await expect(canvas.getByRole('link', { name: 'CV (opens in a new tab)' })).toHaveAttribute('target', '_blank');
   }
 };
 

@@ -24,15 +24,16 @@ export const Section: Story = {
     await expect(heading).toHaveAttribute('id', 'experience');
     await expect(heading).toHaveStyle({ fontSize: resolved('fontSize', 'var(--font-size-title-1)') });
     await expect(canvas.getByText('4 stops')).toBeVisible();
-    const stripe = [...canvasElement.querySelector('[aria-hidden]')!.children].map(stop => getComputedStyle(stop).backgroundColor);
-    await expect(stripe).toEqual(['wise', 'wise', 'education', 'early'].map(line => resolved('backgroundColor', `var(--color-line-${line})`)));
+    const stripe = getComputedStyle(canvasElement.querySelector('[aria-hidden]')!).backgroundImage;
+    const colours = [...stripe.matchAll(/rgb\([^)]+\)/g)].map(([colour]) => colour).filter((colour, index, all) => colour !== all[index - 1]);
+    await expect(colours).toEqual(['wise', 'education', 'early'].map(line => resolved('backgroundColor', `var(--color-line-${line})`)));
   }
 };
 
 export const SectionWithoutLine: Story = {
   render: () => <SectionTitle>About</SectionTitle>,
   play: async ({ canvasElement }) => {
-    const stripe = canvasElement.querySelector('[aria-hidden]')!.firstElementChild!;
+    const stripe = canvasElement.querySelector('[aria-hidden]')!;
     await expect(getComputedStyle(stripe).backgroundColor).toBe(resolved('backgroundColor', 'var(--color-text)'));
   }
 };

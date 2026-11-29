@@ -1,5 +1,5 @@
 import { WorkPage } from '../pages/WorkPage/WorkPage';
-import { pageMeta } from '../meta/meta';
+import { pageMeta } from '../meta';
 
 export const meta = () => pageMeta({
   title: 'Work | Mitch Lui',

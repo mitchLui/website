@@ -1,6 +1,5 @@
 import type { ProjectTileProps } from '@mitchlui/components';
-import { ProfessionalProject, Project, archivedProjects, projects } from './projects';
-import { kindTags } from './cards';
+import { ProfessionalProject, Project, archivedProjects, kindTags, projects } from './projects';
 import { formatMonth } from './dates';
 import { projectHref } from './links';
 

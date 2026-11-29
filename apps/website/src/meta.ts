@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router';
-import { redirects } from '../data/redirects';
-import { rolesFor } from '../data/roles';
+import { redirects } from './data/redirects';
+import { rolesFor } from './data/roles';
 
 export const siteUrl = 'https://mitchlui.dev';
 

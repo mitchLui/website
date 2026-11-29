@@ -54,9 +54,10 @@
 .station[data-line='education'] + .station .above { background-color: var(--color-line-education); }
 .station[data-line='early'] + .station .above { background-color: var(--color-line-early); }
 
-.wise { background-color: var(--color-line-wise); }
-.education { background-color: var(--color-line-education); }
-.early { background-color: var(--color-line-early); }
+.below,
+.marker {
+  background-color: var(--line);
+}
 
 .marker {
   width: 32px;
@@ -132,10 +133,6 @@
     padding-bottom: var(--space-8);
   }
 }
-
-[data-line='wise'] { --line: var(--color-line-wise); }
-[data-line='education'] { --line: var(--color-line-education); }
-[data-line='early'] { --line: var(--color-line-early); }
 
 .current .dot::after,
 .live::after {

@@ -39,6 +39,10 @@ code {
   outline: none;
 }
 
+[data-line='wise'] { --line: var(--color-line-wise); }
+[data-line='education'] { --line: var(--color-line-education); }
+[data-line='early'] { --line: var(--color-line-early); }
+
 a {
   color: inherit;
   text-decoration: none;
