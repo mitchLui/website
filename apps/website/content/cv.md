@@ -5,9 +5,7 @@ website: https://mitchlui.dev
 email: mitch@mitchlui.dev
 ---
 
-Full-stack engineer with a meticulous attention to detail and a can-do attitude who’s willing to pick up new skills to solve interesting problems.
-
-Born and raised in Hong Kong, I moved to the UK 7 years ago to pursue a career in software engineering and I’ve successfully carved out a niche for myself in the payments industry by working at Wise and keeping myself informed of advancements in payment methods and technology.
+Senior Software Engineer on Wise Business, building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
 
 ## Experience
 
