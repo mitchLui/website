@@ -9,8 +9,17 @@ export type Role = {
 const roles: Role[] = [
   {
     project: 'wise',
+    title: 'Engineering Lead',
+    started: '2026-12',
+    impact: [
+      'Leading the Business Account Management team, after serving as its interim Engineering Lead since June 2026.'
+    ]
+  },
+  {
+    project: 'wise',
     title: 'Senior Software Engineer',
     started: '2026-06',
+    ended: '2026-12',
     impact: [
       'Led the redesign of the business account permission model, moving from a flat structure to granular, scope-based access control over accounts, cards and transfers.'
     ]

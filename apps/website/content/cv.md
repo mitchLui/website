@@ -5,13 +5,14 @@ website: https://mitchlui.dev
 email: mitch@mitchlui.dev
 ---
 
-Senior Software Engineer on Wise Business, building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
+Engineering Lead on Wise Business, leading the team building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
 
 ## Experience
 
 ### Wise · Business Account Management Team, UK {wise}
 
-- Senior Software Engineer | Jun 2026 – Present
+- Engineering Lead | Dec 2026 – Present
+- Senior Software Engineer | Jun 2026 – Dec 2026
 - Software Engineer | Jun 2025 – Jun 2026
 - Graduate Software Engineer | Sep 2023 – Jun 2025
 

@@ -3,7 +3,7 @@ import { pageMeta } from '../meta';
 
 export const meta = () => pageMeta({
   title: 'CV | Mitch Lui',
-  description: 'Experience and education of Mitch Lui, Senior Software Engineer at Wise.',
+  description: 'Experience and education of Mitch Lui, Engineering Lead at Wise.',
   path: '/cv/'
 });
 

@@ -7,6 +7,6 @@ export const Intro = (): ReactElement =>
     <Eyebrow line="wise" marker="dot" live>Now at Wise · London</Eyebrow>
     <h1 className={styles.headline}>Building the one account for businesses to thrive everywhere.</h1>
     <p className={styles.lede}>
-      Born and raised in Hong Kong, now based in London. I&apos;m a Senior Software Engineer on <TextLink to="https://www.wise.com" external>Wise&apos;s</TextLink> Business Account Management team.
+      Born and raised in Hong Kong, now based in London. I&apos;m the Engineering Lead of <TextLink to="https://www.wise.com" external>Wise&apos;s</TextLink> Business Account Management team.
     </p>
   </section>;
