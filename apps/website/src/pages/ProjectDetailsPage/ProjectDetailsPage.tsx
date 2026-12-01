@@ -34,7 +34,7 @@ const ProjectFacts = ({ projectId, project }: { projectId: string; project: Proj
       {project.kind === 'hackathon' && <Fact term="Event">{project.event}</Fact>}
       {project.awards && <Fact term="Awards">{project.awards.join(' · ')}</Fact>}
       {project.kind === 'academic' && project.grade && <Fact term="Grade">{project.grade}</Fact>}
-      {roles.length > 1 && <Fact term="Roles">{roles.map(role => role.title).reverse().join(', ')}</Fact>}
+      {roles.length > 1 && <Fact term="Roles">{`${roles.at(-1)!.title} → ${roles[0].title}`}</Fact>}
     </Facts>
   );
 };
