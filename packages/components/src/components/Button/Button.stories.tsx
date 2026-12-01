@@ -11,6 +11,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const middleOfLowercase = (link: HTMLElement, text: Node) => {
+  const style = getComputedStyle(link);
+  const context = document.createElement('canvas').getContext('2d')!;
+  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent, actualBoundingBoxAscent: xHeight } = context.measureText('x');
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const line = range.getBoundingClientRect();
+  return line.top + (line.height - ascent - descent) / 2 + ascent - xHeight / 2;
+};
+
+const middleOf = (element: Element) => {
+  const box = element.getBoundingClientRect();
+  return box.top + box.height / 2;
+};
+
 export const AsButton: Story = {
   args: { as: 'button', children: 'Submit', onClick: fn() },
   play: async ({ canvas, args, userEvent }) => {
@@ -65,6 +81,7 @@ export const Back: Story = {
     const text = document.createRange();
     text.selectNodeContents(link.firstChild!);
     await expect(track.right).toBeLessThanOrEqual(text.getBoundingClientRect().left);
+    await expect(Math.abs(middleOf(link.querySelector('[aria-hidden] > :nth-child(2)')!) - middleOfLowercase(link, link.firstChild!))).toBeLessThan(0.75);
   }
 };
 
@@ -78,5 +95,6 @@ export const ReadMore: Story = {
     await expect(getComputedStyle(stop).backgroundColor).toBe(resolved('backgroundColor', 'var(--color-station-fill)'));
     await expect(track.getBoundingClientRect().width).toBe(66);
     await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    await expect(Math.abs(middleOf(rail) - middleOfLowercase(link, link.firstChild!))).toBeLessThan(0.75);
   }
 };
