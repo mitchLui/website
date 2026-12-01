@@ -132,6 +132,14 @@ describe('crawling the built site', () => {
     });
   });
 
+  test('sums up a career on one project page and steps back to the previous project of the same kind', () => {
+    expect(site.get('/work/wise/')).toContain(`${rolesFor('wise').at(-1)!.title} → ${rolesFor('wise')[0].title}`);
+    const previous = (route: string) => site.get(route)!.match(/aria-label="Previous project"[^]*?href="([^"]+)"/)?.[1];
+    expect(previous('/work/wise/')).toBe('/work/wise-internship/');
+    expect(previous('/work/mask-detector/')).toBe('/work/marine-vessel-tracker/');
+    expect(previous('/work/asiabots/')).toBeUndefined();
+  });
+
   test('ships server rules that force HTTPS, serve real 404s and cache hashed assets for a year', async () => {
     const rules = await readFile(path.join(client, '.htaccess'), 'utf8');
     expect(rules).toContain('RewriteRule ^(.*)$ "https://%{HTTP_HOST}%{REQUEST_URI}" [R=301,L]');
