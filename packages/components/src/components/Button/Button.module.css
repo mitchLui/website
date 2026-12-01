@@ -101,6 +101,7 @@
   display: inline-flex;
   align-items: center;
   width: 66px;
+  translate: 0 0.1em;
 }
 
 .stop {
