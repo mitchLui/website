@@ -134,41 +134,27 @@
   }
 }
 
-.current .dot::after,
-.live::after {
-  content: '';
-  position: absolute;
-  border: 3px solid var(--line);
-  border-radius: var(--radius-full);
-  opacity: 0;
-  animation: crossing 1.6s var(--ease-enter) infinite;
+.current .dot,
+.live {
+  animation: halo 3s ease-in-out infinite;
 }
 
-.current .dot::after {
-  inset: calc(-1 * var(--ring) - 2px);
+.current .dot {
+  --halo: 7px;
 }
 
 .live {
-  position: relative;
+  --halo: 5px;
 }
 
-.live::after {
-  inset: 0;
-  border-width: 2px;
-}
-
-/* Two quick ticks and a rest, like the green-man signal at a Hong Kong crossing. */
-@keyframes crossing {
-  0% { opacity: 0.9; transform: scale(1); }
-  18% { opacity: 0; transform: scale(2); }
-  19% { opacity: 0.9; transform: scale(1); }
-  37% { opacity: 0; transform: scale(2); }
-  100% { opacity: 0; transform: scale(2); }
+@keyframes halo {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 var(--halo) color-mix(in srgb, var(--line) 28%, transparent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .current .dot::after,
-  .live::after {
+  .current .dot,
+  .live {
     animation: none;
   }
 }
