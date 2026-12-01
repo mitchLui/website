@@ -24,6 +24,8 @@ export const Section: Story = {
     await expect(heading).toHaveAttribute('id', 'experience');
     await expect(heading).toHaveStyle({ fontSize: resolved('fontSize', 'var(--font-size-title-1)') });
     await expect(canvas.getByText('4 stops')).toBeVisible();
+    const stripeBox = canvasElement.querySelector('[aria-hidden]')!.getBoundingClientRect();
+    await expect(heading.getBoundingClientRect().top - stripeBox.bottom).toBeGreaterThanOrEqual(16);
     const stripe = getComputedStyle(canvasElement.querySelector('[aria-hidden]')!).backgroundImage;
     const colours = [...stripe.matchAll(/rgb\([^)]+\)/g)].map(([colour]) => colour).filter((colour, index, all) => colour !== all[index - 1]);
     await expect(colours).toEqual(['wise', 'education', 'early'].map(line => resolved('backgroundColor', `var(--color-line-${line})`)));
