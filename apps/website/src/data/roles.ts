@@ -67,4 +67,6 @@ const roles: Role[] = [
   }
 ];
 
+export const currentRole = roles[0];
+
 export const rolesFor = (projectId: string): Role[] => roles.filter(role => role.project === projectId);

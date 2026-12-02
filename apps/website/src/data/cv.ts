@@ -1,6 +1,7 @@
 import { lexer } from 'marked';
 import type { LineColor } from '@mitchlui/components';
 import source from '../../content/cv.md?raw';
+import { currentRole } from './roles';
 
 type CvRole = { title: string; period: string };
 type CvGroup = { label?: string; points: string[] };
@@ -10,7 +11,7 @@ type CvSection = { title: string; entries: CvEntry[] };
 const role = /^(.+?)\s+\|\s+(.+)$/;
 const organisation = /^(.+?)\s+\{(wise|education|early)\}$/;
 
-const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
+const [, frontMatter, body] = source.replaceAll('{role}', currentRole.title).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
 
 const details = Object.fromEntries(frontMatter.split('\n').map(line => {
   const [key, ...value] = line.split(': ');

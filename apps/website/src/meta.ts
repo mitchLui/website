@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router';
 import { redirects } from './data/redirects';
-import { rolesFor } from './data/roles';
+import { currentRole } from './data/roles';
 
 export const siteUrl = 'https://mitchlui.dev';
 
@@ -35,7 +35,7 @@ export const personSchema = {
   '@type': 'Person',
   name: 'Mitch Lui',
   url: `${siteUrl}/`,
-  jobTitle: rolesFor('wise')[0].title,
+  jobTitle: currentRole.title,
   worksFor: { '@type': 'Organization', name: 'Wise', url: 'https://wise.com' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Bristol' },
   sameAs: Object.values(redirects)

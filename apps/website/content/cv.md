@@ -5,7 +5,7 @@ website: https://mitchlui.dev
 email: mitch@mitchlui.dev
 ---
 
-Engineering Lead on Wise Business, leading the team building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
+{role} on Wise Business, leading the team building the permissions, money movement and card features that millions of Wise Business customers rely on. I grew up in Hong Kong and have lived in the UK since 2018.
 
 ## Experience
 

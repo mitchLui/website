@@ -5,7 +5,7 @@ import axe from 'axe-core';
 import { Browser, BrowserContextOptions, chromium, Page } from 'playwright';
 import { redirects } from './data/redirects';
 import { projects } from './data/projects';
-import { rolesFor } from './data/roles';
+import { currentRole, rolesFor } from './data/roles';
 import { formatPeriod } from './data/dates';
 import { siteUrl } from './meta';
 import { buildDirectory as client, serveBuild } from '../scripts/serve-build.mjs';
@@ -103,6 +103,17 @@ describe('crawling the built site', () => {
   test('describes Mitch as a person on the home page', () => {
     const [, json] = site.get('/')!.match(/<script type="application\/ld\+json">(.+?)<\/script>/)!;
     expect(JSON.parse(json)).toMatchObject({ '@type': 'Person', name: 'Mitch Lui', url: `${siteUrl}/`, sameAs: Object.values(redirects) });
+  });
+
+  test('names the current role from the role data on the home page, the CV and their share tags', () => {
+    const home = site.get('/')!;
+    const cv = site.get('/cv/')!;
+    expect(home).toContain(`<title>Mitch Lui | ${currentRole.title}</title>`);
+    expect(metaContent(home, 'name="description"')).toBe(`Mitch Lui, ${currentRole.title} at Wise in London.`);
+    expect(home).toContain(`I&#x27;m the ${currentRole.title} of`);
+    expect(metaContent(cv, 'name="description"')).toBe(`Experience and education of Mitch Lui, ${currentRole.title} at Wise.`);
+    expect(cv).toContain(`${currentRole.title} on Wise Business, leading`);
+    expect(cv).not.toContain('{role}');
   });
 
   test('shares a 1200 by 630 card from every indexed page and names the web app Mitch Lui', async () => {
